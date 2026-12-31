@@ -81,23 +81,38 @@ The option read: "Copyleft: anyone may use and change it, but whoever hosts a mo
 
 The option the owner built on read: "Flat world, with zoom: The world is a flat rectangle from the start, with no planet behind it. v1.0.0 draws a 2D world map plus detailed regional maps. A later globe would mean reworking the simulation." Options not chosen: "Planet beneath, flat maps" (a whole planet simulated, drawn flat); "One flat map" (no world map and no zoom in v1.0.0).
 
+**9. The owner's comments on the second playback (2026-12-30).** Each passage is quoted, followed by the owner's comment, verbatim.
+
+- On "Assumption: rich export means images for screen and print, raster and vector, at a chosen size, with layers and labels on or off, plus a world file that reopens the map. It does not mean data for developers (heightmaps, GeoJSON).":
+  > This is the correct read.
+- On "Assumption: in v1.0.0 the menu offers only Map; the other three entries appear when their editors exist.":
+  > Correct.
+- On "Assumption: the sidebar lists the maps saved in this browser.":
+  > Yes, under a collapsible `Maps` heading.
+- On "Earth-like conditions; nothing in v1.0.0 is derived from a planet's size, tilt, star or orbit.":
+  > Correct, but we can add these as low-priority roadmap features.
+- On "the "why it should exist" assumption (other generators cannot explain why a feature is where it is)":
+  > The map-making tools I've used all ignore the layered causality from which we're building through first-order principles. The explanation is a nice feature, but the goal is a more grounded approach to making maps.
+- On ""polished side-project" meaning one maintainer, near-zero running cost, and finish over breadth.":
+  > This is correct.
+
 ## Playback
 
-Second version, presented to the owner on 2026-12-30 after the corrections in question 7 and the answer to question 8. Assumptions are the agent's, made in place of a question; "confirmed" marks an assumption the owner has since confirmed.
+Third version, presented to the owner on 2026-12-30 after the corrections in questions 7 and 9 and the answer to question 8. Assumptions are the agent's, made in place of a question; "confirmed" marks an assumption the owner has since confirmed.
 
 1. **Product statement.** Ortelium is a fantasy map generator that runs in the browser and derives a world from causes instead of drawing one from noise. Plate tectonics raise the mountains, erosion and rainfall carve the rivers, winds and currents set the climate, and climate sets the biomes; then people follow from the land, so that settlements, roads, borders, cultures and names emerge from the geography instead of being scattered on top. It is for writers, game masters and hobby worldbuilders who want a believable, good-looking 2D map of their world, like those found in novels or an atlas, to look at, print and share. Ortelium is a workspace of editors: `New +` in a collapsible sidebar opens a bento box menu of `Map`, `Isometric Map`, `Globe` and `Star Map`, each of which launches its own editor. `v1.0.0` ships the `Map` editor.
-   - *Assumption:* why it should exist. Today's generators place features by noise and scatter, so a map looks right at a glance but cannot answer "why is this desert, river or city here?". On an Ortelium map every feature has a cause.
+   - Why it should exist, from the owner's words: the map-making tools the owner has used "all ignore the layered causality" of a world. The goal is "a more grounded approach to making maps", in which each layer is built from the one beneath it. That a map can then explain why a feature is where it is "is a nice feature", not the goal.
 2. **What `v1.0.0` means.** A worldbuilder opens `ortelium.edward-sf.dev` in a desktop browser, selects `New +` and then `Map`, picks a seed and a few settings, and gets a finished, labelled 2D world map: terrain, rivers, climate, biomes, towns, roads, borders, names. The world is a flat rectangle with no planet behind it. They can steer the causes (for example place continents or plates, set sea level, choose how many realms) and regenerate; pick any region and get a more detailed regional map consistent with the world map; hand-edit the outcome (move a city, rename a river, redraw a border); and export it through rich export options.
-   - *Assumption:* "rich export options" means images for screen and for print, raster and vector, at a chosen size, with layers and labels switched on or off, plus a world file that reopens the map for editing. It does not mean data for developers (heightmaps, GeoJSON).
-   - *Assumption:* in `v1.0.0` the menu offers only `Map`; the other three entries appear when their editors exist.
-   - *Assumption:* the sidebar lists the maps saved in this browser.
+   - *Assumption, confirmed:* "rich export options" means images for screen and for print, raster and vector, at a chosen size, with layers and labels switched on or off, plus a world file that reopens the map for editing. It does not mean data for developers (heightmaps, GeoJSON).
+   - *Assumption, confirmed:* in `v1.0.0` the menu offers only `Map`; the other three entries appear when their editors exist.
+   - *Assumption, confirmed:* the sidebar lists the maps saved in this browser, "under a collapsible `Maps` heading".
 3. **Constraints.**
    - Fixed, in the owner's words: it "runs in a browser", is "a polished side-project", and is "hosted at `ortelium.edward-sf.dev`". "Desktop is the priority for v1.0.0." "No accounts in v1.0.0." One style in `v1.0.0`, "with the wiring to add additional styles".
    - Open: the language, the rendering technology, whether generation runs on the user's machine or on a server, storage, and the hosting provider behind the domain.
-   - *Assumption:* "polished side-project" means one maintainer, near-zero running cost, and finish valued over breadth.
+   - *Assumption, confirmed:* "polished side-project" means one maintainer, near-zero running cost, and finish valued over breadth.
    - *Assumption, confirmed:* no server-side storage in `v1.0.0`; a world is its seed, settings and edits, kept in the browser or saved as a file.
    - *Assumption, confirmed:* the one style in `v1.0.0` is an engraved-atlas look in the spirit of the name (Abraham Ortelius).
-   - *Assumption:* Earth-like conditions. Nothing in `v1.0.0` is derived from a planet's size, tilt, star or orbit.
+   - *Assumption, confirmed:* Earth-like conditions. Nothing in `v1.0.0` is derived from a planet's size, tilt, star or orbit.
 4. **Distribution and license.** A hosted web app at `ortelium.edward-sf.dev`, with its source public on GitHub under AGPL-3.0.
    - *Assumption, confirmed:* AGPL-3.0-only, version 3 exactly; not "or later".
    - *Assumption, confirmed:* the owner is the only reviewer, so pull requests need no approvals.
@@ -108,7 +123,9 @@ Second version, presented to the owner on 2026-12-30 after the corrections in qu
    - Additional map styles, on the wiring `v1.0.0` ships.
    - The `Isometric Map` editor.
    - The `Globe` editor.
-   - The `Star Map` editor, including deriving the planet from its star and orbit.
+   - The `Star Map` editor, including deriving the planet from its star and orbit; the derivation is low priority.
+   - Deriving a world from its planet's size and tilt: low priority.
+     - *Assumption:* "low-priority" applies to these derivations, not to the `Star Map` editor itself.
    - Native apps for phones and tablets, "if the product earns that sort of user base"; depends on user accounts.
    - An installed desktop app: "Low priority and only if it alone would deliver tools worth delivering."
    - Simulated history (wars, dynasties, a timeline), city-street and dungeon maps, sharing links and collaboration: "low priority, and only if a user survey about it returns meaningful interest in the feature."
