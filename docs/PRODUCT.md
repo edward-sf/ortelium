@@ -6,7 +6,7 @@ Ortelium is a fantasy map generator that runs in the browser and derives a 2D ma
 
 The owner's reason for building it: "The map-making tools I've used all ignore the layered causality from which we're building through first-order principles." The goal is "a more grounded approach to making maps". That a map can then explain why a feature is where it is "is a nice feature", not the goal.
 
-The pains below make that concrete. The first is the owner's; the others are drawn from what comparable projects document about themselves, and are listed for the owner to confirm at Gate 1.
+The pains below make that concrete. The first is the owner's; the others are drawn from what comparable projects document about themselves, and the owner confirmed them at Gate 1.
 
 - **The land is assembled, not caused.** The reference tool for worldbuilders builds its terrain from a template of hills, pits, ranges and troughs ([Fantasy Map Generator, heightmap template editor](https://github.com/Azgaar/Fantasy-Map-Generator/blob/6aaaa7789c/docs/wiki/Heightmap-template-editor.md)), and another is designed to "look pretty instead of generating realistic terrain" ([mapgen4 README](https://github.com/redblobgames/mapgen4/blob/860a3ae1c3/README.org)). Everything placed afterwards, from rivers to capitals, inherits a base that nothing explains.
 - **Tools that do work from causes stop before the map a worldbuilder wants.** One is a command-line program that writes images and leaves people to a separate project ([WorldEngine README](https://github.com/Mindwerks/worldengine/blob/acf186ec9e/README.md)); another leaves out "towns, forests, names, roads, and nations" ([mapgen4 README](https://github.com/redblobgames/mapgen4/blob/860a3ae1c3/README.org)).
@@ -49,9 +49,9 @@ A worldbuilder opens `ortelium.edward-sf.dev` in a desktop browser, selects `New
 
 It has one map style, an engraved-atlas look in the spirit of Abraham Ortelius, built so that further styles can be added without changing the world behind them.
 
-### Proposed, for the owner to confirm at Gate 1
+### Decisions confirmed at Gate 1
 
-These follow from the research and the design, not from the owner's words.
+These came from the research and the design, not from the brief, and the owner approved them with the stack decision.
 
 - **Each layer is calculated once from its causes.** Ortelium does not run weather or geology forward through time. This is how the comparable tools that work from causes do it.
 - **A world file holds the generated world, not only its seed, settings and edits.** This departs from the confirmed brief, which said "a world is its seed, settings and edits". It is what lets a later release improve a generator without changing a map someone already made. The cost is a larger file.

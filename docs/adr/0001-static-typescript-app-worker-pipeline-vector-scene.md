@@ -1,6 +1,6 @@
 # ADR-0001: A static TypeScript app with a worker pipeline and a vector scene
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-30
 - **Decision makers:** `edward-sf` (owner)
 
@@ -75,8 +75,8 @@ The brief proposed no stack. These are the strongest alternatives the peers and 
 - **WebGL for the map**, as in mapgen4. Not chosen: it would be a third drawer to write and keep in step with the canvas and the SVG writer, and engraved line work does not need a GPU.
 - **A raster grid for the world**, as in WorldEngine and Undiscovered Worlds, the two peers that simulate erosion. Not chosen: the three peers that support editing use a polygon mesh, and outlines for a vector scene come directly from one. No peer runs erosion on a mesh; a finished, unmaintained generator does so in JavaScript ([mewo2/terrain](https://github.com/mewo2/terrain/blob/a2511d6b67/terrain.js)), which shows it can be done, not that it will be fast.
 - **No interface framework**, as in both browser peers. Not chosen: Fantasy Map Generator documents the cost in a long-lived page, namely leaked listeners, a fragile shared `index.html` and ambient globals, and Ortelium's workspace of editors has more interface than either peer.
-- **Svelte or Solid instead of React.** Either would work. React was chosen because it is the most widely known; the peers give no evidence either way, so this is the choice in the ADR with the least behind it, and the owner's preference should override it.
-- **Saving only the seed, settings and edits**, as the confirmed brief described a world. Not chosen: every release that improved a generator would then change maps people had already made, unless generators were frozen for ever, as WorldEngine has had to do with its seeds. The owner is asked to confirm this departure at Gate 1.
+- **Svelte or Solid instead of React.** Either would work. React was chosen because it is the most widely known; the peers give no evidence either way, so this is the choice in the ADR with the least behind it. The owner accepted it at Gate 1.
+- **Saving only the seed, settings and edits**, as the confirmed brief described a world. Not chosen: every release that improved a generator would then change maps people had already made, unless generators were frozen for ever, as WorldEngine has had to do with its seeds. The owner confirmed this departure at Gate 1.
 - **The same world from the same seed in every browser and every release.** Not chosen: no peer in the notes promises it across browsers, and the owner did not ask for it. Across browsers it would need the repository's own versions of functions such as sine, because the built-in ones have "a precision that's implementation-dependent" ([MDN, Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)), and a test job in every engine. Across releases it would freeze the generators. A saved world file gives the same result without either.
 - **Lettering as SVG text with an embedded font.** Not chosen: its layout would depend on whatever program opens the file, and the canvas has no text on a path to match it.
 - **Another static host, such as Cloudflare Pages or Netlify.** Not chosen: a second account and vendor for nothing `v1.0.0` needs. The files are plain static output and can move.
@@ -123,6 +123,6 @@ A fresh agent ran the challenge pass against the ten questions below and was ask
 - **Guarantee 6** was reworded, because a static host still sees requests, and gained a content policy and a test.
 - **Raster export** gained a stated maximum, and **lettering** was decided as glyph outlines; the draft's "cannot disagree" depended on both.
 - **Four claims were corrected** to what the notes support: mapgen4's speed, how many peers resample, Fantasy Map Generator's re-run rule, and the dismissal of raster grids. React's justification was cut to what is true of it, `npm audit` was limited to runtime dependencies, and `noUncheckedIndexedAccess` was left to the code scaffold.
-- **Undo, redo and keeping a generated feature** were missing and are proposed in the product specification.
+- **Undo, redo and keeping a generated feature** were missing and were added to the product specification.
 
 The questions tested: two runtimes or concurrency models; operations that need two writes to be durable; infrastructure the peers do without; vendor lock-in; whether the user and the maintainer can operate it; entities with contradictory requirements; what the road to `v1.0.0` needs that the stack makes hard; whether each guarantee is enforced and testable; claims stronger than the evidence; and anything decided that nobody asked for. The decision held on runtimes, added infrastructure and vendor lock-in: one language and one kind of engine, each component with a precedent among the peers, and static files that can move to any host.
