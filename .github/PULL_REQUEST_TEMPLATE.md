@@ -20,4 +20,11 @@ Closes #
 - [ ] Verified locally
 
 ## Project Invariants (check all that apply)
-<!-- scaffold:write documents.md#pr-template-invariants -->
+- [ ] Every stage sees only earlier layers, the inputs and its own stream (invariant 1)
+- [ ] No hidden inputs in the world module; a partial re-run equals a fresh run (invariant 2)
+- [ ] A regional map treats what it inherits as fixed (invariant 3)
+- [ ] A saved-format change has a migration and a fixture (invariant 4)
+- [ ] Every edit is honoured or reported, and a failure changes nothing (invariant 5)
+- [ ] No request to another origin (invariant 6)
+- [ ] No secrets or real personal data in code, fixtures or logs
+- [ ] N/A (docs or chore only)
