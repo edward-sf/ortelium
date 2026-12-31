@@ -1,44 +1,56 @@
-<!-- scaffold:template-readme -->
-# Scaffold
+# Ortelium
 
-Scaffold is a GitHub template repository for starting a software project from a clear, well-founded direction. In a repository made from it, an AI coding agent runs a first session that turns your brief idea into a researched stack decision, a roadmap to `v1.0.0` and the project's documents, carried by one docs pull request for you to review and merge, and that sets up the repository on GitHub before opening the pull request, with issues mirroring the roadmap, branch protection and security scanning.
+A fantasy map generator that derives a 2D world from layered causes, in the browser.
 
-> **Status:** rehearsed against a fake GitHub, and not yet run against live GitHub.
+> **Status:** pre-release, with no code yet. The direction, the stack and the roadmap are decided, and `v0.1.0` is the next phase. None of the capabilities below is available yet.
 
-## Use it
+## Why Ortelium?
 
-1. Create a repository from this template: **Use this template → Create a new repository**.
-2. Optionally, replace this README with a short brief: what you want to build, for whom, and anything you have already decided. A few lines are enough.
-3. Open an agent session in the new repository and state your idea, such as "I want to make a habit tracking app", or say "run the first session".
+Most fantasy map tools assemble a world: terrain comes from a template or a brush, and rivers, towns and borders are laid on top. The result can look right and still not hold together, because nothing in it follows from anything else.
 
-The agent finds its instructions through `AGENTS.md`. It asks only what your brief leaves open, then waits for you at four points: to confirm its playback of your brief, to approve the direction (Gate 1), to approve the roadmap (Gate 2), and, at the end, until you say you are satisfied with the pull request, before it removes Scaffold's own files and hands the pull request to you to merge. Approving the roadmap (Gate 2) is what authorises the agent to create the issues and change the repository's settings, and issues cannot be deleted through the API, so any made from a roadmap you later change stay for you to close. The agent hands you any step its credential is refused, with the command to run or the settings page to visit.
+Ortelium starts from causes. Plates raise the land; winds and currents set the climate; rain carves the rivers; climate and water decide what grows; and people settle, build roads and draw borders where the land leads them. It is for writers, game masters and hobby worldbuilders who want a 2D map, like those in a novel or an atlas, of a world that holds together.
 
-## What the first session delivers
+## Architecture
 
-The full list, with how each item is checked, is in [`scaffold/DELIVERABLES.md`](scaffold/DELIVERABLES.md). In short:
+Ortelium will be a static web application: every part runs in the browser, and the host only serves files.
 
-- a product specification, `docs/PRODUCT.md`;
-- a stack decision, `docs/adr/0001-<slug>.md`, made by comparing your idea with real projects in its domain;
-- a roadmap, `docs/ROADMAP.md`, with a `v1.0.0` milestone, one epic per phase and sub-issues on GitHub, starting with the code scaffold;
-- a product README, `AGENTS.md` with its Claude Code and Copilot entry points, `CONTRIBUTING.md`, `SECURITY.md`, a license, and issue and pull request templates;
-- workflows that check pull request conventions, scan for secrets and run CodeQL, and Dependabot for GitHub Actions;
-- a `Protect main` ruleset; merge settings that squash with the pull request title, allow no merge commits and delete merged branches; and GitHub's security features, wherever GitHub offers them to the repository;
-- one docs pull request carrying the files above, opened after the GitHub setup, with a readiness report that covers both.
+```mermaid
+flowchart LR
+    User --> Shell["App shell<br/>sidebar, menus, editor panels"]
+    Shell --> Doc["Map document<br/>inputs, edits, style settings,<br/>latest world"]
+    Doc -- "inputs and edits" --> Worker["Worker<br/>pipeline of stages,<br/>then the style"]
+    Worker -- "world layers and vector scene" --> Doc
+    Doc --> Screen["Screen"]
+    Doc --> Export["Export<br/>vector and raster images"]
+    Doc <--> Storage[("Browser database<br/>and world file")]
+```
 
-The session ends by removing Scaffold's own files, so none of them reach `main` when you merge.
+A web worker generates the world as an ordered pipeline of stages and turns it into a vector scene. The screen and every export are drawn from that one scene. The data model is in [docs/PRODUCT.md](docs/PRODUCT.md).
 
-## Requirements
+## Core Capabilities (`v1.0.0` Scope)
 
-- An AI coding agent that can run commands in the repository, and open web pages for the research.
-- The GitHub CLI, `gh`, signed in with write access to the repository. The repository's default branch is `main` and its issues are turned on; the agent checks both first.
-- Python 3.11 or later, for the setup tool, which uses only the standard library.
-- A public repository, for every protection. On the GitHub Free plan, GitHub offers rulesets, secret scanning with push protection, and code scanning only to public repositories, and it offers private vulnerability reporting only to public repositories on any plan. In a private repository, the first session records each feature GitHub declines as not available, and `SECURITY.md` states each gap and what covers it.
+These are what `v1.0.0` will do. None exists yet.
 
-## What it will not do
+- **Generate:** a worldbuilder will get a finished, labelled 2D world map from a seed and a few settings, with land, climate, water, biomes and people derived in that order.
+- **Steer:** they will place continents or plates, set the sea level and choose how many realms, and regenerate only what follows from the change.
+- **Zoom:** they will pick any region and get a more detailed regional map that agrees with the world map.
+- **Hand-edit:** they will move a city, rename a river or redraw a border, undo and redo, and keep any generated feature they like.
+- **Export:** they will export the map as a vector or raster image at a chosen size, with layers and labels switched on or off, and as a world file that reopens it exactly.
 
-- Write product code, build files or language CI. They come with the first sub-issue of `v0.1.0`, once the stack is decided.
-- Merge or approve the pull request. You review it and merge it.
+The map will have one style, an engraved-atlas look in the spirit of Abraham Ortelius. Globes, isometric maps, star maps, accounts and lore come after `v1.0.0`; the [roadmap](docs/ROADMAP.md) lists them.
 
-## Working on Scaffold itself
+## Tech Stack
 
-Read [`scaffold/dev/README.md`](scaffold/dev/README.md). The `scaffold/dev/` directory is removed at the start of every first session.
+TypeScript in strict mode, built with Vite. Generation will run in a web worker over a polygon mesh; drawing will be a vector scene on a 2D canvas, exported as SVG and PNG; the interface will be React; maps will be kept in the browser's IndexedDB and in downloadable world files; and the site will be served as static files by a Cloudflare Worker at `ortelium.edward-sf.dev`. There is no server. The reasons are in [ADR-0001](docs/adr/0001-static-typescript-app-worker-pipeline-vector-scene.md).
+
+## Documentation
+
+- [Product specification](docs/PRODUCT.md)
+- [Roadmap to `v1.0.0`](docs/ROADMAP.md)
+- [Stack decision](docs/adr/0001-static-typescript-app-worker-pipeline-vector-scene.md)
+- [Agent guide](AGENTS.md)
+- [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md)
+
+## License
+
+AGPL-3.0-only. See [LICENSE](LICENSE). The licence covers Ortelium's code; a map made with Ortelium belongs to the person who made it.

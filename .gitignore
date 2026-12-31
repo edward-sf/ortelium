@@ -14,3 +14,9 @@ Thumbs.db
 
 # Scratch
 tmp/
+
+# Dependencies, build output and caches of TypeScript, npm and Vite
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
