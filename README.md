@@ -41,7 +41,7 @@ The map will have one style, an engraved-atlas look in the spirit of Abraham Ort
 
 ## Tech Stack
 
-TypeScript in strict mode, built with Vite. Generation will run in a web worker over a polygon mesh; drawing will be a vector scene on a 2D canvas, exported as SVG and PNG; the interface will be React; maps will be kept in the browser's IndexedDB and in downloadable world files; and the site will be published to GitHub Pages at `ortelium.edward-sf.dev`. There is no server. The reasons are in [ADR-0001](docs/adr/0001-static-typescript-app-worker-pipeline-vector-scene.md).
+TypeScript in strict mode, built with Vite. Generation will run in a web worker over a polygon mesh; drawing will be a vector scene on a 2D canvas, exported as SVG and PNG; the interface will be React; maps will be kept in the browser's IndexedDB and in downloadable world files; and the site will be served as static files by a Cloudflare Worker at `ortelium.edward-sf.dev`. There is no server. The reasons are in [ADR-0001](docs/adr/0001-static-typescript-app-worker-pipeline-vector-scene.md).
 
 ## Documentation
 

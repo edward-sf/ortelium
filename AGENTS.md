@@ -12,7 +12,7 @@ This file is the canonical guide for every coding agent working on Ortelium. Rea
 
 Ortelium is a static web application in TypeScript: every part runs in the user's browser, and the host only serves files. It has four parts. The `world` module generates the world as an ordered pipeline of stages, in a web worker. The renderer turns the world into a vector scene in the worker and draws that scene on a 2D canvas, as SVG, or as a raster image. The React app shell is the interface. Storage keeps the map document in IndexedDB and in world files.
 
-- Do not add a server, a database, an account or an API. A feature that needs one needs a new ADR first.
+- Do not add a server, a database, an account or an API. A feature that needs one needs a new ADR first. The Cloudflare Worker that hosts the site serves static assets only: never give it a script.
 - The `world` module imports nothing from the page, the canvas, React, the renderer or storage.
 - Run no stage and build no scene on the interface's thread. Generation and scene-building belong to the worker.
 - The worker owns the working world and the page holds copies. Only the map document store on the page is saved; a component keeps no world data of its own.
@@ -32,7 +32,7 @@ Each invariant keeps the guarantee of the same number in `docs/PRODUCT.md`.
 3. **A regional map treats what it inherits as fixed.** Regional stages take the world map's coasts, rivers, lakes, settlements, roads and borders as fixed inputs and never move them. An inherited feature is edited on the world map, a change to the world map marks its regional maps out of date, and the agreement test covers every kind of inherited feature. Prevents a regional map that contradicts its world map.
 4. **A change to the saved format comes with a migration and a fixture.** Raise the format version, add the migration in the migrations folder, and add a saved file as a test fixture. Code outside that folder knows the current format only. Write every field that is read and read every field that is written, record on each layer the release that generated it, and never regenerate a world on opening. Treat a world file as untrusted input: validate it before using any of it. Prevents a saved map that opens changed, or not at all.
 5. **An edit is honoured or reported, and a failure changes nothing.** The stage that makes a kind of feature takes its edits as inputs. Keep an edit it cannot honour and report it as a conflict. Replace the page's world only when a run has succeeded, and tell the user when a save fails. Prevents the silent loss of something the user made.
-6. **Nothing leaves the browser.** Make no request to another origin: no analytics, telemetry, hosted fonts, content delivery network or remote API. Ship fonts and symbols with the application, keep the `Content-Security-Policy` meta tag limited to the page's own origin, and keep the request test passing. Prevents a map or usage data leaving the user's machine.
+6. **Nothing leaves the browser.** Make no request to another origin: no analytics, telemetry, hosted fonts, content delivery network or remote API. Ship fonts and symbols with the application, keep the `Content-Security-Policy` header, which the host sends with every file including the worker script, limited to the site's own origin, and keep the request test passing. Prevents a map or usage data leaving the user's machine.
 
 ## 3. Stack Discipline
 
