@@ -66,6 +66,7 @@ Three peers are maintained and in use: Fantasy Map Generator, Nortantis and Worl
 ### Considered and not chosen
 
 - [tectonics.js](https://github.com/davidson16807/tectonics.js), "3d plate tectonics in your web browser", in JavaScript. It shows that plate simulation has been done in a browser, but its last commit is 2020-08-22, so it is not a maintained peer.
+- [mewo2/terrain](https://github.com/mewo2/terrain/blob/a2511d6b67/README.md), a JavaScript fantasy map generator that Fantasy Map Generator names as an inspiration. Its code builds a Voronoi mesh and runs erosion on it from water flux and slope, then places cities and territories ([terrain.js](https://github.com/mewo2/terrain/blob/a2511d6b67/terrain.js)). Its author calls it "finished" and does not maintain it, so it shows that erosion on a mesh can be done in JavaScript, not how it performs.
 
 ## Synthesis
 
@@ -76,7 +77,7 @@ Three peers are maintained and in use: Fantasy Map Generator, Nortantis and Worl
    - *A seed reproduces the world, with a separate random stream for each stage.* Fantasy Map Generator and WorldEngine both do this; Nortantis fixed its iteration order for the same reason.
    - *World data is kept apart from drawing,* in typed arrays over a mesh. The peers that edit (Fantasy Map Generator, Nortantis, mapgen4) use a Voronoi or Delaunay polygon mesh; the two that only simulate use a raster grid.
    - *An edit is stored as data and re-runs only what it touches.* Fantasy Map Generator and Nortantis both forbid regenerating the world for one change.
-   - *Zooming makes a new, finer map of the chosen area by resampling the parent.* Fantasy Map Generator, Nortantis, WorldEngine and Undiscovered Worlds all do this.
+   - *Zooming makes a new, finer map of the chosen area from its parent.* Fantasy Map Generator resamples the parent's layers; Nortantis and WorldEngine also derive the finer map from the parent; Undiscovered Worlds generates regional maps on demand by a method its sources do not state. None is shown to hold the parent's features fixed.
    - *The two browser peers are TypeScript* with a bundler and Delaunator, and neither uses a UI framework.
 2. **Where the brief diverges, and what the convergence implies for what is open.** The brief proposes no stack; it fixes only a browser, a domain and no accounts, and all of that matches the peers. For the open choices:
    - *Where generation runs:* in the browser, as a static site. No peer needs a server, and the owner wants near-zero running cost.
@@ -110,7 +111,23 @@ For a TypeScript browser application, taken from the CI of the peer closest to i
 - **Benchmark:** a generation benchmark on pull requests. [benchmark.yml](https://github.com/Azgaar/Fantasy-Map-Generator/blob/6aaaa7789c/.github/workflows/benchmark.yml)
 - **Dependency audit and static analysis:** no peer's CI runs a dependency audit; `npm audit` and Dependabot for npm are the standard for the ecosystem, and CodeQL already ships with this repository.
 
+## Platform sources
+
+Opened on 2026-12-30 for the hosting and browser facts the stack decision relies on.
+
+- GitHub Pages "is a static site hosting service"; when a site is visited "the visitor's IP address is logged and stored for security purposes". [What is GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- A custom subdomain is supported and "configured with a `CNAME` record through your DNS provider". [Custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
+- "All GitHub Pages sites, including sites that are correctly configured with a custom domain, support HTTPS and HTTPS enforcement." [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
+- Limits: a published site "may be no larger than 1 GB"; "a soft bandwidth limit of 100 GB per month"; it "is not intended for or allowed to be used as a free web-hosting service to run your online business". The page says nothing about setting response headers. [Limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+- A site can be published from a GitHub Actions workflow. [Publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- "To use shared memory your document must be in a secure context and cross-origin isolated." [MDN, SharedArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)
+- "Many Math functions have a precision that's implementation-dependent. This means that different browsers can give a different result." [MDN, Math](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
+- "The exact maximum size of a `<canvas>` element depends on the browser and environment"; exceeding it "renders the canvas unusable — drawing commands will not work". [MDN, canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas)
+
 ## Sources not opened
+
+- The notes behind mewo2's generator, at `mewo2.com/notes/terrain/`, returned "404 Not Found"; only its repository is cited.
+- The challenge pass on the stack decision read further pages of its own, among them a WebKit post on storage eviction. They were not opened for these notes, and no claim rests on them.
 
 - The blog posts behind mapgen4 other than the two cited, and the "aims and methods" post of Undiscovered Worlds, were not opened; no claim rests on them.
 - How Undiscovered Worlds derives a regional map from the global one is not stated in the sources opened, so the notes say only that it does.
