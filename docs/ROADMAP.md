@@ -1,0 +1,212 @@
+# `Ortelium` — Roadmap to `v1.0.0`
+
+All work toward General Availability is tracked under the single **`v1.0.0` GitHub Milestone**, organized into **9 vertical phases** (`v0.1.0` → `v1.0.0`) using GitHub Parent Issues (`epic`) and native Sub-Issues.
+
+Each phase ships runnable, tested, documented software rather than disconnected horizontal layers.
+
+```mermaid
+flowchart LR
+    M1["v0.1.0\nLand on screen"] --> M2["v0.2.0\nClimate and water"]
+    M2 --> M3["v0.3.0\nRegional maps"]
+    M3 --> M4["v0.4.0\nMaps that stay"]
+    M4 --> M5["v0.5.0\nPeople"]
+    M5 --> M6["v0.6.0\nThe engraved atlas"]
+    M6 --> M7["v0.7.0\nHand-editing"]
+    M7 --> M8["v0.8.0\nExport"]
+    M8 --> M9["v1.0.0\nRelease"]
+```
+
+---
+
+## Phase 1 — `v0.1.0`: Land on screen
+
+**Goal:** A visitor opens the site, chooses `New +` and then `Map`, and sees land raised by plates from a seed.
+
+### Sub-Issues
+- Scaffold the repository, dev environment and CI
+- Publish the site to ortelium.edward-sf.dev
+- Run generation as a pipeline of stages in a worker
+- Build the world's mesh
+- Raise the land from plates
+- Draw the world from a vector scene
+- Open a new map from the workspace
+
+### Exit Criteria
+- At `ortelium.edward-sf.dev`, choosing `New +` and then `Map` shows land and sea generated from a seed.
+- Entering the same seed again shows the same land.
+- The interface answers input while a world generates, and a running generation can be cancelled.
+- A test shows that the page requests nothing from another origin (guarantee 6).
+- The CI checks are required on `main`.
+
+---
+
+## Phase 2 — `v0.2.0`: Climate and water
+
+**Goal:** A worldbuilder sees rivers, lakes, coasts and biomes that follow from the land and the rain, and steers the causes.
+
+### Sub-Issues
+- Compute winds, temperature and rain
+- Carve the land with rain
+- Trace rivers and lakes
+- Derive biomes from climate and water
+- Draw water, coast and biomes
+- Steer the physical causes
+- Benchmark generation and set its budget
+
+### Exit Criteria
+- A generated map shows rivers that run downhill to a lake or the sea, and dry land in the lee of mountains.
+- Changing the sea level re-runs the water stage and the stages after it, and the result equals a fresh generation.
+- A world of the budgeted size generates within the benchmark's pass mark, and a pull request that exceeds it fails.
+- The decision to stay in TypeScript, or to move a named stage to WebAssembly by a new ADR, is recorded.
+
+---
+
+## Phase 3 — `v0.3.0`: Regional maps
+
+**Goal:** A game master picks a region of the world map and gets a more detailed map that agrees with it.
+
+### Sub-Issues
+- Create and open regional maps
+- Generate a regional map from its world map
+- Keep a regional map in agreement with its world map
+
+### Exit Criteria
+- Selecting a rectangle on a world map produces a regional map with a finer mesh and more detail.
+- A test shows every coast, river and lake of the world map inside the region lying within one world-map cell of the same place on the regional map (guarantee 3).
+- Changing the world map marks its regional maps out of date, and refreshing one restores agreement.
+
+---
+
+## Phase 4 — `v0.4.0`: Maps that stay
+
+**Goal:** A worldbuilder finds their maps in the sidebar, downloads a world file, and reopens it exactly.
+
+### Sub-Issues
+- Define the saved map format
+- Save maps in the browser
+- Download and open world files
+- Open maps saved by older releases
+
+### Exit Criteria
+- A map closed and reopened from the `Maps` list has the same world, without being regenerated.
+- A downloaded world file opens in another browser profile with the same world and its regional maps.
+- A world file in an older format opens through a migration, and a fixture test proves it (guarantee 4).
+- A save that fails is reported to the user (guarantee 5).
+
+---
+
+## Phase 5 — `v0.5.0`: People
+
+**Goal:** A worldbuilder sees settlements, roads, realms and names that follow from the land.
+
+### Sub-Issues
+- Place settlements where the land supports them
+- Route roads between settlements
+- Grow realms and their borders
+- Derive cultures and name the map
+- Draw settlements, roads, borders and names
+- Carry people into regional maps
+
+### Exit Criteria
+- A generated map shows settlements on habitable land, roads between them, realms with borders, and a name on each.
+- Changing the number of realms re-runs only the people stages.
+- A regional map shows the world map's settlements, roads and borders within one world-map cell of the same place, and adds smaller ones (guarantee 3).
+
+---
+
+## Phase 6 — `v0.6.0`: The engraved atlas
+
+**Goal:** A worldbuilder sees the map as a finished plate from an old atlas, with its lettering.
+
+### Sub-Issues
+- Make styles pluggable
+- Choose and license the fonts and symbols
+- Letter the map with glyph outlines
+- Engrave relief, coast and water
+- Draw settlements, roads, borders and biomes as engraved symbols
+
+### Exit Criteria
+- A generated map is drawn in the engraved-atlas style, with every placed label clear of every other.
+- The fonts and symbols in use have recorded licences that let users publish their exported maps.
+- Switching a layer or the labels off removes them from the map.
+- A test registers a second style without changing the world module.
+
+---
+
+## Phase 7 — `v0.7.0`: Hand-editing
+
+**Goal:** A writer moves a city, renames a river and redraws a border, and nothing they changed is lost.
+
+### Sub-Issues
+- Record edits as outcomes the stages honour
+- Select a feature by clicking it
+- Move, add, remove and rename settlements
+- Rename any named feature
+- Redraw a border
+- Keep a generated feature
+- Undo and redo edits and steering
+
+### Exit Criteria
+- Moving a settlement reroutes its roads, and the move survives regenerating an earlier stage.
+- An edit that can no longer be honoured, such as a city now under the sea, is reported as a conflict and kept (guarantee 5).
+- Every edit and every steering change can be undone and redone.
+- A kept feature is unchanged after regeneration.
+
+---
+
+## Phase 8 — `v0.8.0`: Export
+
+**Goal:** A writer exports the map as a vector or raster image at a chosen size, sharp enough to print.
+
+### Sub-Issues
+- Export the map as SVG
+- Export the map as PNG or JPEG
+- Choose what to export
+
+### Exit Criteria
+- An exported SVG opens in a browser showing the same map as the screen, with no font installed.
+- An exported PNG at the stated maximum size is complete in Chromium, Firefox and WebKit.
+- A test writes one fixture scene as SVG and as PNG and finds them in agreement.
+
+---
+
+## Phase 9 — `v1.0.0`: Release
+
+**Goal:** A worldbuilder who has never seen Ortelium can rely on it to make, keep and print a map.
+
+### Sub-Issues
+- Write the user guide
+- Review browser support and accessibility
+- Review the six guarantees
+- Publish v1.0.0
+
+### Exit Criteria
+- Every item of the release checklist is ticked.
+- A worldbuilder who has never seen Ortelium makes, edits and exports a map using only the published guide.
+
+### `v1.0.0` GA Release Checklist
+- [ ] The tests behind all six guarantees pass on `main`.
+- [ ] The generation benchmark is within its pass mark.
+- [ ] A world file saved by the release candidate is among the migration fixtures.
+- [ ] No open bug breaks a guarantee.
+- [ ] The site at `ortelium.edward-sf.dev` serves the tagged build over HTTPS.
+- [ ] Every font and symbol that ships has a recorded licence that leaves exported maps free to publish.
+- [ ] The user guide is published with the site.
+- [ ] Ortelium is tested in current Chrome, Firefox and Safari on desktop.
+
+---
+
+## Post-`v1.0.0` Horizons (Future)
+- Persistence and user accounts.
+- Lore content for entities on the map; depends on persistence and user accounts.
+- Additional map styles, on the wiring `v1.0.0` ships.
+- The `Isometric Map` editor.
+- The `Globe` editor.
+- The `Star Map` editor; within it, at low priority, deriving the planet from its star and orbit.
+- Deriving a world from its planet's size and tilt; low priority.
+- Native apps for phones and tablets, if the product earns that sort of user base; depends on user accounts.
+- An installed desktop app; low priority, and only if it alone would deliver tools worth delivering.
+- Simulated history (wars, dynasties, a timeline); low priority, and only if a user survey shows meaningful interest.
+- City-street and dungeon maps; low priority, and only if a user survey shows meaningful interest.
+- Sharing links and collaboration; low priority, and only if a user survey shows meaningful interest.
+- Working offline as an installed web app, as Fantasy Map Generator offers; not yet requested.
