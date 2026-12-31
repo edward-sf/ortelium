@@ -98,7 +98,7 @@ The option the owner built on read: "Flat world, with zoom: The world is a flat 
 
 ## Playback
 
-Third version, presented to the owner on 2026-12-30 after the corrections in questions 7 and 9 and the answer to question 8. Assumptions are the agent's, made in place of a question; "confirmed" marks an assumption the owner has since confirmed.
+Third version, presented to the owner on 2026-12-30 after the corrections in questions 7 and 9 and the answer to question 8, and confirmed by the owner the same day. Assumptions are the agent's, made in place of a question; "confirmed" marks an assumption the owner has since confirmed.
 
 1. **Product statement.** Ortelium is a fantasy map generator that runs in the browser and derives a world from causes instead of drawing one from noise. Plate tectonics raise the mountains, erosion and rainfall carve the rivers, winds and currents set the climate, and climate sets the biomes; then people follow from the land, so that settlements, roads, borders, cultures and names emerge from the geography instead of being scattered on top. It is for writers, game masters and hobby worldbuilders who want a believable, good-looking 2D map of their world, like those found in novels or an atlas, to look at, print and share. Ortelium is a workspace of editors: `New +` in a collapsible sidebar opens a bento box menu of `Map`, `Isometric Map`, `Globe` and `Star Map`, each of which launches its own editor. `v1.0.0` ships the `Map` editor.
    - Why it should exist, from the owner's words: the map-making tools the owner has used "all ignore the layered causality" of a world. The goal is "a more grounded approach to making maps", in which each layer is built from the one beneath it. That a map can then explain why a feature is where it is "is a nice feature", not the goal.
@@ -125,8 +125,18 @@ Third version, presented to the owner on 2026-12-30 after the corrections in que
    - The `Globe` editor.
    - The `Star Map` editor, including deriving the planet from its star and orbit; the derivation is low priority.
    - Deriving a world from its planet's size and tilt: low priority.
-     - *Assumption:* "low-priority" applies to these derivations, not to the `Star Map` editor itself.
+     - *Assumption, confirmed:* "low-priority" applies to these derivations, not to the `Star Map` editor itself.
    - Native apps for phones and tablets, "if the product earns that sort of user base"; depends on user accounts.
    - An installed desktop app: "Low priority and only if it alone would deliver tools worth delivering."
    - Simulated history (wars, dynasties, a timeline), city-street and dungeon maps, sharing links and collaboration: "low priority, and only if a user survey about it returns meaningful interest in the feature."
-     - *Assumption:* the survey condition applies to each of these separately, and not to accounts, which the owner put on the roadmap unconditionally as what lore and the native apps depend on.
+     - *Assumption, confirmed:* the survey condition applies to each of these separately, and not to accounts, which the owner put on the roadmap unconditionally as what lore and the native apps depend on.
+
+## Confirmation
+
+Asked on 2026-12-30: "Do you confirm the Ortelium playback as it now stands? It includes the rewritten reason to exist (a more grounded, layered-causality approach to making maps), the `Maps` sidebar heading, the two low-priority planet derivations on the roadmap, and my two remaining readings: low priority applies to the derivations and not the Star Map editor, and the user-survey condition does not apply to accounts. Research into comparable projects starts once you confirm."
+
+The owner's answer:
+
+> Confirmed
+
+The owner chose it from two options; it read: "The playback is right, including both remaining readings. Record this as my confirmation and start the research." The other option was "Needs a change".
